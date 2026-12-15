@@ -1,16 +1,14 @@
 import os
-d=os.getenv('MAKEFUN_INPUT_DIR','/input')
-o=os.getenv('MAKEFUN_OUTPUT_DIR','/output')
-f=os.listdir(d)[0]
-a=open(d+'/'+f).read().split()
-r,c,t=map(int,a[:3])
-u=int('1'*r*(c+1),16)
-m=int(('1'*c+'0')*r,16)
-b=int(('0'.join(a[3:])+'0').replace('#','1').replace('.','0'),16)
-g=lambda k:u&~((y:=s^k*u)|y>>1|y>>2|y>>3)
-for _ in range(t):
- h=b*17+(b>>4)
- s=(h<<4*c+4)+h+(h>>4*c+4)
- b=(g(3)|b&g(4))&m
-b+=2*(u-m)
-open(o+'/'+f.replace('.in','.out'),'w').write(f'{b:0{r*(c+1)}x}'.replace('0','.').replace('1','#').replace('2','\n'))
+i=os.getenv("MAKEFUN_INPUT_DIR","/input")
+o=os.getenv("MAKEFUN_OUTPUT_DIR","/output")
+f=os.listdir(i)[0]
+d=open(i+"/"+f).read().split()
+R,C,T=map(int,d[:3])
+S=4*C+4;b=M=0
+for k,ch in enumerate("".join(d[3:])):
+ x=16**(k+k//C);M+=x;b+=x*(ch<".")
+
+for _ in range(T):
+ n=sum((b<<s)+(b>>s)for s in(4,S,S+4,S-4))
+ b=M&n>>1&(n|b)&~n>>2
+open(o+"/"+f[:-2]+"out","w").write("\n".join("".join(".#"[b>>r*S+4*c&1]for c in range(C))for r in range(R)))
